@@ -14,8 +14,10 @@
 - [ ] Review all external links and the archived 2023 articles; retain legitimate bonsai gallery images while excluding injected promotional text.
 - [ ] Decide URL preservation/redirects, especially `/contact-us/` to `/contact/`, and preserve the existing public PDF URLs or map redirects.
 - [ ] Convert selected ordinary page bodies into file-backed collection content and validate `.pages.yml` in Pages CMS.
-- [ ] Create a private GitHub repository under the site maintainer's account, set `main` as production branch, protect it with pull requests, and invite the club administrator using his own GitHub account.
-- [ ] Connect the GitHub repository to Vercel; confirm Astro build settings (`npm run build`, output `dist`) and a successful generated-URL deployment.
-- [ ] Test pull request preview deployments and the administrator's direct GitHub Markdown editing workflow; validate Pages CMS and PDF uploads before adopting the optional CMS workflow.
+- [x] Create a private GitHub repository under the site maintainer's account and push the Bonsai website to `main`.
+- [ ] Protect `main` with pull requests and invite the club administrator using his own GitHub account.
+- [x] Create a separate Vercel project and deploy an initial version at its generated `vercel.app` URL; leave the production domain unattached.
+- [ ] Authorize Vercel's GitHub integration for this repository only, connect it to the Bonsai project, and confirm automatic production builds from `main` and pull request previews.
+- [ ] Test the administrator's direct GitHub Markdown editing workflow; validate Pages CMS and PDF uploads before adopting the optional CMS workflow.
 - [ ] Complete a responsive/accessibility review and verify every PDF link and embed.
 - [ ] Record current authoritative web DNS and mail records; obtain explicit club approval before connecting the production domain, changing DNS, retiring Ghost or announcing launch.

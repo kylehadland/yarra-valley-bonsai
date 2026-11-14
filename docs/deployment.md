@@ -1,15 +1,15 @@
 # GitHub and Vercel deployment
 
-The intended host for this Astro site is Vercel. The repository will live in the site maintainer's personal GitHub account, with the club administrator invited as a collaborator. The current Ghost website and its DNS must remain in place until the club approves the migration and production cutover.
+The intended host for this Astro site is Vercel. The private GitHub repository is in the site maintainer's personal account; the club administrator should be invited as a collaborator. The current Ghost website and its DNS must remain in place until the club approves the migration and production cutover.
 
-The private GitHub repository `kylehadland/yarra-valley-bonsai` has been created. The local project has not yet been pushed to it, no Vercel project has been connected, and nothing has been published from this prototype.
+The website source and content are pushed to `main` in `kylehadland/yarra-valley-bonsai`. A separate Vercel project named `yarra-valley-bonsai` has an initial deployment at [yarra-valley-bonsai.vercel.app](https://yarra-valley-bonsai.vercel.app). The custom domain is not attached. Vercel's GitHub integration still needs access to this private repository, so automatic branch deployments and pull request previews are not active yet. The existing Vercel project serving `kylehadland.com.au`, Ghost, and DNS have not been changed.
 
 ## Repository and access
 
-- Create a private GitHub repository under the maintainer's personal account. A suggested repository name is `yarra-valley-bonsai`.
-- Use `main` as the production branch. Add the club administrator using his own GitHub account; grant write access so he can create branches and pull requests.
+- The private repository `kylehadland/yarra-valley-bonsai` is created, and its initial site commit is on `main`.
+- Protect `main` and add the club administrator using his own GitHub account; grant write access so he can create branches and pull requests.
 - Protect `main` and require pull requests before merging. Review each proposed change before it reaches production.
-- Confirm the commit author name and email before the first commit. The local Git identity may be a personal identity and should only be used if intended.
+- Confirm the intended commit author identity for future commits.
 - Keep GitHub account recovery details and two-factor authentication enabled for both maintainers.
 
 ## Vercel project configuration
@@ -31,14 +31,13 @@ With Git integration enabled, commits to `main` create production deployments, a
 ## Launch sequence
 
 1. Review the source, content, URLs, PDFs and outstanding migration checklist items.
-2. Initialize or repair local Git metadata, choose the intended author identity, create the GitHub repository, and push the reviewed code.
-3. Invite the club administrator to the repository and confirm he can open a pull request.
-4. Import the repository into Vercel, set the configuration above, and confirm a deployment succeeds at its generated Vercel URL.
-5. Test a pull request preview on mobile and desktop. Check navigation, all migrated downloads, Google embeds, redirects, accessibility and approved content.
-6. Validate the proposed Pages CMS configuration, if using a browser editor. Test homepage editing and PDF uploads with the intended administrator. Direct GitHub editing remains available for Markdown content.
-7. Record the current authoritative DNS records and mail records with the domain registrar/DNS provider. Add the custom domain to Vercel only after club approval; use the exact DNS records shown by Vercel for the project.
-8. After explicit club approval, change only the necessary website DNS records. Preserve email and other unrelated records, verify the apex and `www` hostnames, HTTPS and key paths, and keep Ghost hosting active during the agreed rollback period.
-9. Retire Ghost only after the club accepts the new site and the rollback period has ended.
+2. The private GitHub repository and `main` branch are set up with the initial site commit.
+3. Authorize Vercel's GitHub integration for this repository only, then connect it to the separate `yarra-valley-bonsai` Vercel project. Confirm `main` is the production branch and that automatic builds work.
+4. Invite the club administrator to GitHub, protect `main`, and test a pull request preview on mobile and desktop. Check navigation, migrated downloads, Google embeds, redirects, accessibility and approved content.
+5. Validate the proposed Pages CMS configuration, if using a browser editor. Test homepage editing and PDF uploads with the intended administrator. Direct GitHub editing remains available for Markdown content.
+6. Record the current authoritative DNS records and mail records with the domain registrar/DNS provider. Add the custom domain to the Bonsai Vercel project only after club approval; use the exact DNS records shown by Vercel.
+7. After explicit club approval, change only the necessary website DNS records. Preserve email and unrelated records, verify the apex and `www` hostnames, HTTPS and key paths, and keep Ghost hosting active during the agreed rollback period.
+8. Retire Ghost only after the club accepts the new site and the rollback period has ended.
 
 Do not change nameservers as part of a routine web cutover. Keep DNS with its current provider unless a separate, approved migration is planned. Do not point the public domain at Vercel before approval.
 
