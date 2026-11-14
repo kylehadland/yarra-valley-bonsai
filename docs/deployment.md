@@ -2,7 +2,7 @@
 
 The intended host for this Astro site is Vercel. The private GitHub repository is in the site maintainer's personal account; the club administrator should be invited as a collaborator. The current Ghost website and its DNS must remain in place until the club approves the migration and production cutover.
 
-The website source and content are pushed to `main` in `kylehadland/yarra-valley-bonsai`. A separate Vercel project named `yarra-valley-bonsai` has an initial deployment at [yarra-valley-bonsai.vercel.app](https://yarra-valley-bonsai.vercel.app). The custom domain is not attached. Vercel's GitHub integration still needs access to this private repository, so automatic branch deployments and pull request previews are not active yet. The existing Vercel project serving `kylehadland.com.au`, Ghost, and DNS have not been changed.
+The website source and content are pushed to `main` in `kylehadland/yarra-valley-bonsai`. A separate Vercel project named `yarra-valley-bonsai` is connected to that repository with `main` as its production branch. Its initial deployment is at [yarra-valley-bonsai.vercel.app](https://yarra-valley-bonsai.vercel.app); no custom domain is attached. The first Git-triggered build and a pull request preview still need verification. The existing Vercel project serving `kylehadland.com.au`, Ghost, and DNS have not been changed.
 
 ## Repository and access
 
@@ -32,7 +32,7 @@ With Git integration enabled, commits to `main` create production deployments, a
 
 1. Review the source, content, URLs, PDFs and outstanding migration checklist items.
 2. The private GitHub repository and `main` branch are set up with the initial site commit.
-3. Authorize Vercel's GitHub integration for this repository only, then connect it to the separate `yarra-valley-bonsai` Vercel project. Confirm `main` is the production branch and that automatic builds work.
+3. The GitHub repository is connected to the separate `yarra-valley-bonsai` Vercel project, with `main` selected as production branch. Verify a Git-triggered build and confirm Astro settings (`npm run build`, output `dist`).
 4. Invite the club administrator to GitHub, protect `main`, and test a pull request preview on mobile and desktop. Check navigation, migrated downloads, Google embeds, redirects, accessibility and approved content.
 5. Validate the proposed Pages CMS configuration, if using a browser editor. Test homepage editing and PDF uploads with the intended administrator. Direct GitHub editing remains available for Markdown content.
 6. Record the current authoritative DNS records and mail records with the domain registrar/DNS provider. Add the custom domain to the Bonsai Vercel project only after club approval; use the exact DNS records shown by Vercel.

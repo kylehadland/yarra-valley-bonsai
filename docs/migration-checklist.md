@@ -17,7 +17,8 @@
 - [x] Create a private GitHub repository under the site maintainer's account and push the Bonsai website to `main`.
 - [ ] Protect `main` with pull requests and invite the club administrator using his own GitHub account.
 - [x] Create a separate Vercel project and deploy an initial version at its generated `vercel.app` URL; leave the production domain unattached.
-- [ ] Authorize Vercel's GitHub integration for this repository only, connect it to the Bonsai project, and confirm automatic production builds from `main` and pull request previews.
+- [x] Connect the GitHub repository to the separate Vercel project and select `main` as the production branch.
+- [ ] Verify a Git-triggered Astro build and pull request preview deployment.
 - [ ] Test the administrator's direct GitHub Markdown editing workflow; validate Pages CMS and PDF uploads before adopting the optional CMS workflow.
 - [ ] Complete a responsive/accessibility review and verify every PDF link and embed.
 - [ ] Record current authoritative web DNS and mail records; obtain explicit club approval before connecting the production domain, changing DNS, retiring Ghost or announcing launch.
