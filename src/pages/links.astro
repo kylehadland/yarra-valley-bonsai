@@ -1,0 +1,20 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+const links = [
+  { title: 'Association of Australian Bonsai Clubs', href: 'https://bonsaiclubsaustralia.org.au' },
+  { title: 'Bonsai Matsu', href: 'https://www.bonsaimatsu.com' },
+  { title: 'Bonsai Sensation Nursery', href: 'https://bonsaisensation.com.au' },
+  // { title: 'Murrumbung Studio Ceramics', href: 'https://www.murrumbungstudioceramics.com.au' },
+];
+---
+<SiteLayout title="Links | Yarra Valley Bonsai Society">
+  <div class="content">
+    <h1>Useful links</h1>
+    <ul class="download-list">
+      {links.map(link=><li><a class="download-link" href={link.href}><span class="download-title">{link.title}</span><span class="download-label">Visit website</span></a></li>)}
+      <li><div class="download-link"><span class="download-title">Murrumbung Studio Ceramics</span><span class="download-meta">Website currently unavailable.</span></div></li>
+      <li><div class="download-link"><span class="download-title">Bonsai Roots</span><span class="download-meta">Now operated by Bonsai Deano; search on Facebook.</span></div></li>
+    </ul>
+    <!-- <p class="notice" style="margin-top:24px">External destinations should be checked before launch.</p> -->
+  </div>
+</SiteLayout>

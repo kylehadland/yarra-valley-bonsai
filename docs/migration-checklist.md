@@ -1,0 +1,21 @@
+# Migration checklist
+
+- [x] Recover the new 2026 club logo from the Ghost backup and install it in the prototype.
+- [ ] Review/approve the logo sizing and any additional source images for the production website.
+- [x] Copy all 27 linked newsletter PDFs under `public/documents/newsletters/` and add title/date metadata.
+- [x] Recover the two 2026 syllabus PDFs and store under `public/documents/syllabuses/`.
+- [x] Recover the 2019 membership application PDF under `public/documents/membership/`; verify whether a newer form exists.
+- [x] Copy all 55 linked Tree Profile PDFs and connect the profile index to each download.
+- [x] Recover and review the 17 event gallery photos. Exclude injected promotional text and links from the archived posts.
+- [x] Recover exact Google Calendar and Google Form embed URLs from the Ghost backup and add them to the local pages.
+- [ ] Verify membership rates, renewal/half-year policy, current contact/postal details, payment instructions and bank information with the club.
+- [ ] Confirm founding year and replace time-dependent “seventeen years old” wording.
+- [ ] Review the current text in `src/content/homepage/current.md` each month, replace it with approved new copy, and verify all upcoming dates before publication.
+- [ ] Review all external links and the archived 2023 articles; retain legitimate bonsai gallery images while excluding injected promotional text.
+- [ ] Decide URL preservation/redirects, especially `/contact-us/` to `/contact/`, and preserve the existing public PDF URLs or map redirects.
+- [ ] Convert selected ordinary page bodies into file-backed collection content and validate `.pages.yml` in Pages CMS.
+- [ ] Create a private GitHub repository under the site maintainer's account, set `main` as production branch, protect it with pull requests, and invite the club administrator using his own GitHub account.
+- [ ] Connect the GitHub repository to Vercel; confirm Astro build settings (`npm run build`, output `dist`) and a successful generated-URL deployment.
+- [ ] Test pull request preview deployments and the administrator's direct GitHub Markdown editing workflow; validate Pages CMS and PDF uploads before adopting the optional CMS workflow.
+- [ ] Complete a responsive/accessibility review and verify every PDF link and embed.
+- [ ] Record current authoritative web DNS and mail records; obtain explicit club approval before connecting the production domain, changing DNS, retiring Ghost or announcing launch.

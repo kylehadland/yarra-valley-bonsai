@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getCollection } from 'astro:content';
+const profiles = (await getCollection('tree-profiles')).sort((a,b)=>a.data.title.localeCompare(b.data.title));
+---
+<SiteLayout title="Tree Profiles | Yarra Valley Bonsai Society">
+  <div class="content">
+    <h1>Tree Profiles</h1>
+    <p>The club has compiled local Melbourne east growing information on trees commonly used for bonsai. Profiles have been published in newsletters over more than 12 years. Members can suggest updates by emailing <a href="mailto:yarravalleybonsai@gmail.com">the club</a>.</p>
+    <ul class="download-list">
+      {profiles.map(profile=><li><a class="download-link" href={encodeURI(profile.data.file)}><span class="download-title">{profile.data.title}</span><span class="download-label">Download PDF</span></a></li>)}
+    </ul>
+  </div>
+</SiteLayout>

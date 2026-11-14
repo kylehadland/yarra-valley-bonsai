@@ -1,0 +1,14 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getCollection } from 'astro:content';
+const newsletters = (await getCollection('newsletters')).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+---
+<SiteLayout title="Newsletters | Yarra Valley Bonsai Society">
+  <div class="content">
+    <h1>Newsletters</h1>
+    <p>Read the club’s newsletter archive.</p>
+    {newsletters.length ? <ul class="download-list">
+      {newsletters.map(n=><li><a class="download-link" href={encodeURI(n.data.file)}><span class="download-title">{n.data.title}</span><span class="download-meta">{n.data.date.toLocaleDateString('en-AU',{month:'long',year:'numeric'})}</span><span class="download-label">Download PDF</span></a></li>)}
+    </ul> : <p class="notice">There are no newsletters in the archive yet.</p>}
+  </div>
+</SiteLayout>

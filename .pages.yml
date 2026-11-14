@@ -1,0 +1,51 @@
+media:
+  - name: newsletters
+    label: Newsletters
+    input: public/documents/newsletters
+    output: /documents/newsletters
+    extensions: [pdf]
+  - name: tree-profiles
+    label: Tree Profiles
+    input: public/documents/tree-profiles
+    output: /documents/tree-profiles
+    extensions: [pdf]
+content:
+  - name: homepage
+    label: Current homepage update
+    type: file
+    path: src/content/homepage/current.md
+    format: yaml-frontmatter
+    fields:
+      - { name: title, label: Page heading, type: string, required: true }
+      - { name: updated, label: Updated date, type: date, required: true }
+      - { name: body, label: Current homepage text, type: rich-text, required: true }
+  - name: newsletters
+    label: Newsletters
+    type: collection
+    path: src/content/newsletters
+    filename: '{primary}.json'
+    fields:
+      - { name: title, label: Newsletter title, type: string, required: true }
+      - { name: date, label: Publication date, type: date, required: true }
+      - name: file
+        label: Newsletter PDF
+        type: file
+        required: true
+        options:
+          media: newsletters
+          extensions: [pdf]
+      - { name: description, label: Description, type: string }
+  - name: tree-profiles
+    label: Tree Profiles
+    type: collection
+    path: src/content/tree-profiles
+    filename: '{primary}.json'
+    fields:
+      - { name: title, label: Tree profile title, type: string, required: true }
+      - name: file
+        label: Tree profile PDF
+        type: file
+        required: true
+        options:
+          media: tree-profiles
+          extensions: [pdf]

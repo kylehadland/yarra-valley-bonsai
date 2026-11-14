@@ -1,0 +1,138 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { getEntry } from "astro:content";
+const update = await getEntry("homepage", "current");
+if (!update) throw new Error("Missing current homepage update.");
+const { Content } = await update.render();
+---
+
+<SiteLayout home={true}>
+  <div class="home-stage">
+    <div class="home-backdrop" aria-hidden="true"></div>
+    <div class="index-content">
+  <section class="current-update" aria-labelledby="update-title">
+    <div class="update-heading">
+      <p class="eyebrow">Yarra Valley Bonsai Society</p><h1 id="update-title">
+        {update.data.title}
+      </h1><p class="updated-date">
+        Updated {
+          update.data.updated.toLocaleDateString("en-AU", {
+            day: "numeric",
+            month: "long",
+            year: "numeric",
+          })
+        }
+      </p>
+    </div>
+    <div class="update-body"><Content /></div>
+  </section>
+  <h2 class="section-title">Visit the club</h2>
+  <p>
+    Visitors are welcome at our monthly meetings and workshops. Come along, meet
+    members and see what we do.
+  </p>
+  <div class="cards">
+    <article class="card">
+      <h3>Monthly meetings</h3><p>
+        Second Tuesday of the month, 7:30 pm at Chirnside Park Community Hub.
+      </p><a href="/calendar/">See the calendar →</a>
+    </article><article class="card">
+      <h3>Workshops</h3><p>
+        Informal member workshops on the last Saturday of the month, 1–4 pm
+        (December excepted).
+      </p><a href="/calendar/">View meeting information →</a>
+    </article><article class="card">
+      <h3>Club resources</h3><p>
+        Browse newsletters, seasonal syllabuses and our local Tree Profiles
+        library.
+      </p><a href="/newsletters/">Explore resources →</a>
+    </article>
+  </div>
+    </div>
+  </div>
+</SiteLayout>
+<style>
+  .home-stage {
+    background: var(--page);
+  }
+  .home-backdrop {
+    display: block;
+    width: 100%;
+    height: clamp(340px, 48vw, 620px);
+    background-image:
+      linear-gradient(
+        to bottom,
+        transparent 0%,
+        transparent 28%,
+        var(--page) 100%
+      ),
+      var(--hero-image);
+    background-position: center top;
+    background-size: cover;
+    background-repeat: no-repeat;
+  }
+  .index-content {
+    position: relative;
+    z-index: 1;
+    max-width: 1180px;
+    margin: clamp(-390px, -32.5vw, -221px) auto 0;
+    padding: 0 26px 72px;
+  }
+  .current-update {
+    background: color-mix(in srgb, var(--surface) 92%, transparent);
+    backdrop-filter: blur(3px);
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 30px 34px;
+    max-width: 840px;
+    margin-inline: auto;
+    border-radius: 0 0 7px 7px;
+  }
+  .update-heading {
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+  }
+  .update-heading .eyebrow {
+    margin: 0 0 7px;
+  }
+  .update-heading h1 {
+    font-size: 2.35rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    margin: 0;
+  }
+  .updated-date {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin: 8px 0 0;
+  }
+  .update-body {
+    max-width: none;
+  }
+  .update-body p {
+    margin: 0 0 1rem;
+  }
+  .update-body p:last-child {
+    margin-bottom: 0;
+  }
+  .section-title {
+    margin-top: 38px;
+  }
+  @media (max-width: 760px) {
+    .index-content {
+      margin-top: clamp(-267px, -55vw, -202px);
+      padding: 0 16px 48px;
+    }
+    .home-backdrop {
+      height: clamp(340px, 78vw, 520px);
+    }
+    .current-update {
+      padding: 23px 20px;
+    }
+    .update-heading h1 {
+      font-size: 2rem;
+    }
+  }
+</style>

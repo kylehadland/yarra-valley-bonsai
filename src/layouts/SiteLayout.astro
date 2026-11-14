@@ -1,0 +1,655 @@
+---
+import { seasonalTheme } from "../config/seasonal-theme";
+const { title = "Yarra Valley Bonsai Society", home = false } = Astro.props;
+const nav = [
+  ["Home", "/"],
+  ["About", "/about/"],
+  ["Calendar", "/calendar/"],
+  ["Events", "/events/"],
+  ["Membership", "/membership/"],
+  ["Newsletters", "/newsletters/"],
+  ["Tree Profiles", "/tree-profiles/"],
+  ["Links", "/links/"],
+  ["Contact", "/contact/"],
+];
+const seasonalStyle = `${Object.entries(seasonalTheme.colors)
+  .map(([name, value]) => `${name}:${value}`)
+  .join(";")};--hero-image:url("${seasonalTheme.backgroundImage}")`;
+---
+
+<!doctype html>
+<html lang="en-AU" style={seasonalStyle}>
+  <head>
+    <meta charset="utf-8" /><meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+    <meta
+      name="description"
+      content="Yarra Valley Bonsai Society — friendly bonsai learning and community in Melbourne's east."
+    />
+    <meta name="theme-color" content={seasonalTheme.colors["--page"]} /><title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="masthead">
+        <a class="brand" href="/" aria-label="Yarra Valley Bonsai Society home">
+          <img
+            src="/images/yvbs-logo-2026.png"
+            alt="Yarra Valley Bonsai Society logo"
+            width="144"
+            height="144"
+          />
+        </a>
+        <div class="header-side">
+          <div class="identity-line">
+            <div class="site-name">Yarra Valley Bonsai Society</div>
+          </div>
+          <div class="nav-row">
+            <nav class="desktop-nav" aria-label="Main navigation">
+              {
+                nav.map(([label, href]) => (
+                  <a href={href} aria-current={Astro.url.pathname === href ? "page" : undefined}>
+                    {label}
+                  </a>
+                ))
+              }
+            </nav>
+            <details class="menu">
+              <summary aria-label="Open site navigation"><span class="menu-icon" aria-hidden="true"></span><span class="menu-label">Menu</span></summary>
+              <nav aria-label="Main navigation">
+                {
+                  nav.map(([label, href]) => (
+                    <a
+                      href={href}
+                      aria-current={
+                        Astro.url.pathname === href ? "page" : undefined
+                      }
+                    >
+                      {label}
+                    </a>
+                  ))
+                }
+              </nav>
+            </details>
+          </div>
+        </div>
+      </div>
+    </header>
+    <main id="main" class={home ? "home-main" : undefined}><slot /></main>
+    <footer>
+      <div>
+        <strong>Yarra Valley Bonsai Society</strong><p>
+          Chirnside Park Community Hub<br />33 Kimberley Drive, Chirnside Park
+        </p><a href="mailto:yarravalleybonsai@gmail.com"
+          >yarravalleybonsai@gmail.com</a>
+      </div>
+      <p>Visitors are welcome at meetings and workshops.</p>
+    </footer>
+  </body>
+</html>
+<style is:global>
+  :root {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 18px;
+    line-height: 1.65;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--page);
+    color: var(--text);
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+  }
+  a {
+    color: var(--deep);
+    text-underline-offset: 3px;
+  }
+  a:hover {
+    color: var(--green);
+  }
+  button {
+    font: inherit;
+  }
+  header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--line);
+  }
+  .masthead {
+    max-width: 1180px;
+    margin: auto;
+    padding: 10px 26px;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .brand {
+    display: block;
+    flex: none;
+    text-decoration: none;
+  }
+  .brand img {
+    display: block;
+    width: 138px;
+    height: 138px;
+    object-fit: contain;
+  }
+  .header-side {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-self: stretch;
+    justify-content: center;
+  }
+  .identity-line {
+    padding: 0 12px 8px;
+    text-align: right;
+  }
+  .nav-row {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .site-name {
+    color: var(--deep);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 1.08rem;
+    font-weight: 300;
+    letter-spacing: 0;
+    line-height: 1.35;
+  }
+  nav a:focus-visible,
+  a:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+  .menu {
+    position: relative;
+  }
+  .menu {
+    display: none;
+  }
+  .menu summary {
+    display: none;
+  }
+  nav {
+    display: flex;
+    gap: 3px;
+    justify-content: flex-end;
+  }
+  .desktop-nav {
+    display: flex;
+    flex-wrap: nowrap;
+  }
+  nav a {
+    padding: 10px 11px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.84rem;
+    font-weight: 600;
+    white-space: nowrap;
+    border-bottom: 3px solid transparent;
+  }
+  nav a:hover,
+  nav a[aria-current="page"] {
+    border-color: var(--accent);
+    color: var(--deep);
+  }
+  main {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1180px;
+    margin: auto;
+    padding: 38px 26px 72px;
+  }
+  @media (min-width: 761px) and (max-width: 1000px) {
+    .desktop-nav {
+      display: none;
+    }
+    .nav-row {
+      min-height: 44px;
+    }
+    .menu {
+      display: block;
+    }
+    .menu summary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      color: var(--deep);
+      font-size: 0.9rem;
+      font-weight: 600;
+      list-style: none;
+      cursor: pointer;
+    }
+    .menu summary::-webkit-details-marker {
+      display: none;
+    }
+    .menu summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+    }
+    .menu-icon {
+      position: relative;
+    }
+    .menu-icon::before,
+    .menu-icon::after {
+      position: absolute;
+      left: 0;
+      content: "";
+    }
+    .menu-icon::before {
+      top: -6px;
+    }
+    .menu-icon::after {
+      top: 6px;
+    }
+    .menu nav {
+      position: absolute;
+      z-index: 20;
+      top: calc(100% + 8px);
+      right: 0;
+      display: none;
+      width: min(260px, calc(100vw - 32px));
+      padding: 6px;
+      flex-direction: column;
+      gap: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+    }
+    .menu[open] nav {
+      display: flex;
+    }
+    .menu nav a {
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      border-bottom: 1px solid var(--line);
+    }
+    .menu nav a:last-child {
+      border-bottom: 0;
+    }
+  }
+  .hero {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    min-height: 340px;
+    background: var(--deep);
+    color: white;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  .hero-copy {
+    padding: 42px 44px;
+    align-self: center;
+  }
+  .eyebrow {
+    color: var(--green);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.73rem;
+    font-weight: 700;
+  }
+  .hero .eyebrow {
+    color: #e4c991;
+  }
+  .hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: clamp(2.2rem, 4.2vw, 3.5rem);
+    color: white;
+    line-height: 1.1;
+    margin: 10px 0 16px;
+  }
+  .hero p {
+    max-width: 590px;
+    color: #f0f2e9;
+    margin: 0 0 8px;
+  }
+  .hero-photo {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: cover;
+    object-position: center 58%;
+  }
+  .button {
+    display: inline-block;
+    background: var(--accent);
+    color: var(--button-text);
+    font-weight: 700;
+    padding: 10px 17px;
+    border-radius: 4px;
+    text-decoration: none;
+    margin-top: 12px;
+  }
+  .button:hover {
+    filter: brightness(1.08);
+    color: var(--button-text);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.2;
+    color: var(--deep);
+  }
+  .section-title {
+    margin: 42px 0 16px;
+    font-size: 1.8rem;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 17px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 21px;
+  }
+  .card h3 {
+    font-size: 1.18rem;
+    margin: 0 0 8px;
+  }
+  .card p {
+    margin: 0 0 12px;
+    color: var(--muted);
+  }
+  .content {
+    max-width: 840px;
+    margin-inline: auto;
+  }
+  .content h1 {
+    font-size: 2.5rem;
+  }
+  .content h2 {
+    margin-top: 2rem;
+  }
+  .content p {
+    margin: 0 0 1rem;
+  }
+  .notice {
+    background: var(--soft);
+    border-left: 4px solid var(--accent);
+    padding: 16px 19px;
+  }
+  .list {
+    padding-left: 1.2rem;
+  }
+  .list li {
+    margin: 0.55rem 0;
+  }
+  .download-list {
+    display: grid;
+    gap: 9px;
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+  }
+  .download-link {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 15px;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--deep);
+    text-decoration: none;
+  }
+  .download-link:hover {
+    background: var(--soft);
+    color: var(--deep);
+  }
+  .download-title {
+    flex: 1 1 220px;
+  }
+  .download-meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  .download-label {
+    flex: none;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background: var(--soft);
+    color: var(--deep);
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+  .embed {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 10px;
+    border-radius: 6px;
+  }
+  iframe {
+    width: 100%;
+    min-height: 560px;
+    border: 0;
+    background: var(--surface);
+  }
+  .skip {
+    position: absolute;
+    left: -999px;
+  }
+  .skip:focus {
+    left: 12px;
+    top: 12px;
+    background: var(--surface);
+    padding: 12px;
+    z-index: 10;
+  }
+  footer {
+    background: var(--deep);
+    color: #f0f2e9;
+    padding: 32px max(26px, calc((100vw - 1128px) / 2));
+    display: flex;
+    justify-content: space-between;
+    gap: 32px;
+    font-size: 0.92rem;
+  }
+  footer strong {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.2rem;
+  }
+  footer p {
+    margin: 8px 0;
+  }
+  footer a {
+    color: #f1d69f;
+  }
+  footer a:hover {
+    color: white;
+  }
+  @media (max-width: 760px) {
+    :root {
+      font-size: 17px;
+    }
+    .masthead {
+      padding: 10px 16px 7px;
+      gap: 14px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .brand img {
+      width: 104px;
+      height: 104px;
+    }
+    .header-side {
+      display: contents;
+    }
+    .identity-line {
+      flex: 1;
+      min-width: 0;
+      padding: 0;
+      text-align: right;
+    }
+    .site-name {
+      font-size: 0.96rem;
+      line-height: 1.3;
+    }
+    .nav-row {
+      flex: 1 0 100%;
+      justify-content: flex-end;
+      min-height: 44px;
+    }
+    .desktop-nav {
+      display: none;
+    }
+    .menu {
+      display: block;
+    }
+    .menu summary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 8px 11px;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      color: var(--deep);
+      font-size: 0.9rem;
+      font-weight: 600;
+      list-style: none;
+      cursor: pointer;
+    }
+    .menu summary::-webkit-details-marker {
+      display: none;
+    }
+    .menu summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .menu-icon,
+    .menu-icon::before,
+    .menu-icon::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: currentColor;
+    }
+    .menu-icon {
+      position: relative;
+    }
+    .menu-icon::before,
+    .menu-icon::after {
+      position: absolute;
+      left: 0;
+      content: "";
+    }
+    .menu-icon::before {
+      top: -6px;
+    }
+    .menu-icon::after {
+      top: 6px;
+    }
+    .menu nav {
+      position: absolute;
+      z-index: 20;
+      top: calc(100% + 8px);
+      right: 0;
+      display: none;
+      width: min(260px, calc(100vw - 32px));
+      padding: 6px;
+      flex-direction: column;
+      gap: 0;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      box-shadow: 0 8px 24px rgb(0 0 0 / 14%);
+    }
+    .menu[open] nav {
+      display: flex;
+    }
+    nav a {
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      border-bottom: 1px solid var(--line);
+    }
+    nav a:last-child {
+      border-bottom: 0;
+    }
+    .download-link {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .download-title {
+      flex-basis: auto;
+    }
+    main {
+      padding: 24px 16px 48px;
+    }
+    .hero {
+      grid-template-columns: 1fr;
+    }
+    .hero-copy {
+      padding: 30px 23px 26px;
+    }
+    .hero-photo {
+      min-height: 210px;
+      height: 240px;
+      object-position: center 56%;
+    }
+    .cards {
+      grid-template-columns: 1fr;
+    }
+    .section-title {
+      margin-top: 33px;
+    }
+    .content h1 {
+      font-size: 2.15rem;
+    }
+    footer {
+      padding: 26px 18px;
+      display: block;
+    }
+    footer > p {
+      margin-top: 18px;
+    }
+    iframe {
+      min-height: 540px;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition: none !important;
+    }
+  }
+  main.home-main {
+    max-width: none;
+    padding: 0;
+  }
+</style>
