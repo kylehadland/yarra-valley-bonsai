@@ -1,6 +1,6 @@
 # Yarra Valley Bonsai Society website
 
-An Astro static website for the Yarra Valley Bonsai Society. Source and content are stored in the private GitHub repository [`kylehadland/yarra-valley-bonsai`](https://github.com/kylehadland/yarra-valley-bonsai), with Vercel connected to build and deploy updates from `main`. The public domain and existing Ghost site remain separate until the club approves a migration.
+An Astro static website for the Yarra Valley Bonsai Society. Source and content are stored in the private GitHub repository [`kylehadland/yarra-valley-bonsai`](https://github.com/kylehadland/yarra-valley-bonsai), with Vercel connected to build and deploy updates from `main`. The site owner reports the public site is live at [yarravalleybonsai.org.au](https://yarravalleybonsai.org.au).
 
 ## Run locally
 
@@ -20,7 +20,9 @@ Open the local URL printed by Astro, normally `http://localhost:4321`. Run `npm 
 - **Other resources:** PDFs are kept in `public/documents/`; Tree Profile entries are in `src/content/tree-profiles/`.
 - **Event galleries:** structured records are in `src/content/events/`, with photographs in `public/images/events/`.
 
-See [content editing](docs/content-editing.md) for the current Markdown and Pages CMS workflows. Pages CMS is optional and still needs validation with the intended GitHub account.
+See the [quick GitHub content guide](docs/github-content-guide.md) for browser-based homepage and newsletter updates. The more detailed [content editing notes](docs/content-editing.md) also describe the current Markdown and Pages CMS workflows. Pages CMS remains optional and needs validation with the intended GitHub account.
+
+AI coding agents should read [AGENTS.md](AGENTS.md) before changing the site.
 
 ## Project notes
 
@@ -33,6 +35,6 @@ See [content editing](docs/content-editing.md) for the current Markdown and Page
 
 ## GitHub and Vercel
 
-The Vercel project `yarra-valley-bonsai` is connected to the GitHub repository and uses `main` for production builds. Push reviewed changes through GitHub; Vercel handles the build. The current Vercel URL and remaining preview checks are recorded in [docs/deployment.md](docs/deployment.md). No custom domain is attached, and this project has not changed production DNS or the Ghost installation.
+The Vercel project `yarra-valley-bonsai` is connected to the GitHub repository and uses `main` for production builds. Routine homepage and newsletter updates can be committed directly to `main` in GitHub; each commit starts a live Vercel build. See [the deployment notes](docs/deployment.md) for branch access and launch status.
 
 Vercel build settings for this static Astro project are `npm run build` with output directory `dist`. No database, application server, or environment variables are required.
