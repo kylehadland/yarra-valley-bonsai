@@ -1,6 +1,6 @@
 ---
 title: Latest News
-updated: 2026-11-10
+updated: 2026-11-15
 ---
 
 **SPECIAL NOTE! The YVBS Bonsai Exhibition** has been and gone for another year! We hope that you had an opportunity to visit and appreciate the display, and maybe pick up a treasure from the sales area.
