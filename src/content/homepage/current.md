@@ -3,7 +3,7 @@ title: Latest News
 updated: 2026-12-02
 ---
 
-**SPECIAL NOTE!** Merry Christmas and Happy New Year to all of our members and interested parties!  Members please note that our December meeting will commence at 7:45pm for that meeting only, reverting back to 7:30pm in 2027.
+**SPECIAL NOTE!** Merry Christmas and Happy New Year to all of our members and interested parties!  Members please note that our December meeting will commence at 7:45pm for that meeting only, reverting back to 7:30pm in 2027. 
 
 **November's meeting** featured a presentation on azaleas as bonsai, and a review on their development and care as practised by Steve M and Lindsay H.  It was a popular topic as indicated by the record attendance of members on the night.  For anybody who missed it, a summary of the disussion points will be contained in the 4th Quarter newsletter to be posted near the end of December.
 
