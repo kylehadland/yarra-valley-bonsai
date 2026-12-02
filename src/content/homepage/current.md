@@ -1,17 +1,19 @@
 ---
 title: Latest News
-updated: 2026-11-15
+updated: 2026-12-02
 ---
 
-**SPECIAL NOTE! The YVBS Bonsai Exhibition** has been and gone for another year! We hope that you had an opportunity to visit and appreciate the display, and maybe pick up a treasure from the sales area.
+**SPECIAL NOTE!** Merry Christmas and Happy New Year to all of our members and interested parties!  Members please note that our December meeting will commence at 7:45pm for that meeting only, reverting back to 7:30pm in 2027.
 
-**October's meeting** featured a Root Over Rock presentation and demonstration by Steve M, who showed us some existing compositions from his collection, and then worked through the development process using some of his trees and rocks as well as material brought in by members.
+**November's meeting** featured a presentation on azaleas as bonsai, and a review on their development and care as practised by Steve M and Lindsay H.  It was a popular topic as indicated by the record attendance of members on the night.  For anybody who missed it, a summary of the disussion points will be contained in the 4th Quarter newsletter to be posted near the end of December.
 
-Our **November Monthly Meeting** at 7:30pm on Tuesday 10th November will be a Presentation on **Azaleas as Bonsai**. Our President Steve M in conjunction with Lindsay H will be overviewing the species and describing their individual approaches to styling, care and maintenance. The theme for the Display Table will be "Azaleas", or Member's Choice.
+Our **December Monthly Meeting** at 7:45pm on Tuesday 8th December will be our Christmas breakup including a review of certain member's trees.  Bring in a tree from your collection if you want help or direction with its development. A few of the YVBS experienced practitioners will help out with advice on your tree, whether it be health or design related, feel free to bring something along for the discussion.
+The Club is catering with sandwich trays, but please BYO drink and perhaps a plate of sweets.
+The theme for the Display Table will be "Your Favourite Tree", or Member's Choice.
 
-Our annual **YVBS Bonsai Exhibition in October** was a great success and reached new heights in the quality of the trees and the display arrangement. Thanks to all members who contributed their trees and /or time to the major event on our Club bonsai calendar.
+**Wall calendars** featuring pictures of selected trees from ou 2027 Bonsai Exhibition will be available for purchase at the December meeting.
 
-The **November Last Saturday of the Month Workshop** will be held on Saturday 29th November from 1:00pm to 4:00pm.
+Please note that there is **NO Last Saturday of the Month Workshop** in December due to the holiday period.  We will resume again with our meetings and workshops in January 2027.
 
 **Visitors are always welcome** at any of our meetings or workshops, so feel free to drop in to check out our activities. Our Club is ideally suited to help you enjoy this wonderful hobby and pastime. We are a relatively new Club, just seventeen years old, but we boast a bunch of friendly members with a wide variety of experience and ages, some brand new to bonsai, right through to those that have been enjoying it for over forty years, and many degrees in between. It is a great place to learn in a friendly and welcoming environment.
 
