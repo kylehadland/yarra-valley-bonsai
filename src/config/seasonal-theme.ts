@@ -4,7 +4,7 @@
  * Keep background images in `public/images/`.
  */
 export const seasonalTheme = {
-  backgroundImage: "/images/japanese-summer-garden.jpg",
+  backgroundImage: "/images/japanese-summer-garden.webp",
   colors: {
     "--page": "#f5f6f1",
     "--surface": "#ffffff",
